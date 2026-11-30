@@ -1,8 +1,12 @@
 {
     "name": "@coderan/json-api",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Type-safe JSON:API document reader for TypeScript",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/coderan-io/typescript-json-api.git"
+    },
     "files": [
         "dist"
     ],

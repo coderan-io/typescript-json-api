@@ -129,11 +129,6 @@ import type { JsonApiDataOf } from '@coderan/json-api';
 type ArticleData = JsonApiDataOf<Article, { author: User }>;
 ```
 
-## Caveats
-
-- Resource ids are typed as `number`.
-- A non-nullable to-one whose identifier is missing from `included` returns `null` at runtime. Declare it `| null` if your server may omit it.
-
 ## Development
 
 ```sh

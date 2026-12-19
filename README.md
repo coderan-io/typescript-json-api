@@ -45,33 +45,33 @@ A matching response from your server:
 {
     "data": {
         "type": "articles",
-        "id": 1,
+        "id": "1",
         "attributes": { "title": "Hello JSON:API" },
         "relationships": {
-            "author": { "data": { "type": "users", "id": 7 } },
+            "author": { "data": { "type": "users", "id": "7" } },
             "editor": { "data": null },
             "reactions": {
                 "data": [
-                    { "type": "reactions", "id": 3 },
-                    { "type": "reactions", "id": 4 }
+                    { "type": "reactions", "id": "3" },
+                    { "type": "reactions", "id": "4" }
                 ]
             }
         }
     },
     "included": [
-        { "type": "users", "id": 7, "attributes": { "username": "eran" } },
-        { "type": "users", "id": 8, "attributes": { "username": "sam" } },
+        { "type": "users", "id": "7", "attributes": { "username": "eran" } },
+        { "type": "users", "id": "8", "attributes": { "username": "sam" } },
         {
             "type": "reactions",
-            "id": 3,
+            "id": "3",
             "attributes": { "type": "heart" },
-            "relationships": { "user": { "data": { "type": "users", "id": 8 } } }
+            "relationships": { "user": { "data": { "type": "users", "id": "8" } } }
         },
         {
             "type": "reactions",
-            "id": 4,
+            "id": "4",
             "attributes": { "type": "thumbs-up" },
-            "relationships": { "user": { "data": { "type": "users", "id": 7 } } }
+            "relationships": { "user": { "data": { "type": "users", "id": "7" } } }
         }
     ]
 }

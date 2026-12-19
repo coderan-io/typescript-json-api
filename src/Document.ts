@@ -23,8 +23,8 @@ export type JsonApiObject = {
     meta?: Meta;
 };
 
-/** Numeric identifier used as the `id` field on every JSON:API resource. */
-export type ResourceId = number;
+/** String identifier used as the `id` field on every JSON:API resource. */
+export type ResourceId = string;
 
 /** Attributes object — an arbitrary string-keyed record of unknown values. */
 export type AnyAttributes = Record<string, unknown>;

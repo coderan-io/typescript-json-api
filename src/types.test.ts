@@ -44,7 +44,7 @@ export function negativeCases(): void {
     // @ts-expect-error resource without relations has none to resolve
     reaction.relationship('user').relationship('anything');
     // @ts-expect-error wrong `type` discriminator in a relationship identifier
-    const _bad: AuthorIdentifier = { type: 'articles', id: 1 };
+    const _bad: AuthorIdentifier = { type: 'articles', id: '1' };
     // @ts-expect-error non-nullable to-one cannot be empty on the wire
     const _empty: AuthorIdentifier = null;
     const _deleted: EditorIdentifier = null;

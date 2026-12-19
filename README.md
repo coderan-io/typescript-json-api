@@ -115,6 +115,12 @@ Collections work the same way: `JsonApiDocument<Article[]>` makes `.data()` retu
 | `.links` / `.meta`   | Resource-level links and meta.           |
 | `.toJSON()`          | The raw resource object.                 |
 
+`.meta` is typed by the optional third parameter of `DefineResource`:
+
+```ts
+type Post = DefineResource<'posts', { title: string }, { commentCount: number }>;
+```
+
 `relationship()` returns:
 
 - **to-one** `User`: `JsonApiData<User>`

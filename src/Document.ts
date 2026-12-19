@@ -74,19 +74,20 @@ export interface BaseResource<
     TType extends string = string,
     TAttributes extends AnyAttributes = AnyAttributes,
     TRelations extends RelationsMap = {},
+    TMeta extends Record<string, any> = Meta,
 > {
     type: TType;
     id: ResourceId;
     attributes: TAttributes;
     links?: Links;
-    meta?: Meta;
+    meta?: TMeta;
     relationships?: RelationshipsPayload<TRelations>;
     /** Phantom type marker – not present at runtime. */
     __relations?: TRelations;
 }
 
 /** Convenience alias for a `BaseResource` with unconstrained type parameters. */
-export type AnyResource = BaseResource<string, AnyAttributes, any>;
+export type AnyResource = BaseResource<string, AnyAttributes, any, any>;
 
 /**
  * Unwraps an array or scalar resource type to its element type.
@@ -107,11 +108,13 @@ export type ResourceBase<T> =
  *
  * @example
  *   type UserResource = DefineResource<'users', { username: string }>;
+ *   type PostResource = DefineResource<'posts', { title: string }, { commentCount: number }>;
  */
-export type DefineResource<TType extends string, TAttributes extends AnyAttributes> = BaseResource<
-    TType,
-    TAttributes
->;
+export type DefineResource<
+    TType extends string,
+    TAttributes extends AnyAttributes,
+    TMeta extends Record<string, any> = Meta,
+> = BaseResource<TType, TAttributes, {}, TMeta>;
 
 /**
  * Augments an existing resource type with a concrete `relationships` block and

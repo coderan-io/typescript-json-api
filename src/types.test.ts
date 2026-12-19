@@ -22,6 +22,13 @@ type EditorIdentifier = WithRelations<Article, Relations>['relationships']['edit
 declare const article: JsonApiDataOf<Article, Relations>;
 declare const reaction: JsonApiData<Reaction>;
 declare const list: JsonApiResource<Article[]>;
+interface PostMeta {
+    commentCount: number;
+}
+declare const post: JsonApiDataOf<
+    DefineResource<'posts', { title: string }, PostMeta>,
+    { author: User }
+>;
 
 export type Tests = [
     Expect<Equal<typeof article.type, 'articles'>>,
@@ -32,6 +39,8 @@ export type Tests = [
     Expect<Equal<ReturnType<typeof article.relationship<'reactions'>>, JsonApiData<Reaction>[]>>,
     Expect<Equal<ReturnType<typeof reaction.relationship<'user'>>, JsonApiData<User>>>,
     Expect<Equal<ReturnType<typeof list.data>, JsonApiData<Article>[]>>,
+    Expect<Equal<typeof post.meta, PostMeta | undefined>>,
+    Expect<Equal<typeof article.meta, Record<string, unknown> | undefined>>,
     Expect<Equal<CollectIncludes<WithRelations<Article, Relations>>, User | Reaction>>,
 ];
 

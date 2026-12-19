@@ -1,7 +1,6 @@
 import type {
     AnyResource,
     Links,
-    Meta,
     RelationsMap,
     Resolve,
     ResourceId,
@@ -68,7 +67,7 @@ export class JsonApiData<T extends AnyResource> {
         return this.resource.links;
     }
 
-    get meta(): Meta | undefined {
+    get meta(): T['meta'] {
         return this.resource.meta;
     }
 

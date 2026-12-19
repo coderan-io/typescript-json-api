@@ -21,26 +21,26 @@ const doc: JsonApiDocument<
 > = {
     data: {
         type: 'articles',
-        id: 1,
+        id: '1',
         attributes: { title: 'Hello' },
         relationships: {
-            author: { data: { type: 'users', id: 7 } },
+            author: { data: { type: 'users', id: '7' } },
             editor: { data: null },
             reactions: {
                 data: [
-                    { type: 'reactions', id: 3 },
-                    { type: 'reactions', id: 99 },
+                    { type: 'reactions', id: '3' },
+                    { type: 'reactions', id: '99' },
                 ],
             },
         },
     },
     included: [
-        { type: 'users', id: 7, attributes: { username: 'eran' } },
+        { type: 'users', id: '7', attributes: { username: 'eran' } },
         {
             type: 'reactions',
-            id: 3,
+            id: '3',
             attributes: { type: 'heart' },
-            relationships: { user: { data: { type: 'users', id: 7 } } },
+            relationships: { user: { data: { type: 'users', id: '7' } } },
         },
     ],
 };
@@ -63,8 +63,8 @@ test('resolves attributes, to-one, to-many and nested relationships', () => {
 test('wraps collections', () => {
     const list = new JsonApiResource<Article[]>({
         data: [
-            { type: 'articles', id: 1, attributes: { title: 'a' } },
-            { type: 'articles', id: 2, attributes: { title: 'b' } },
+            { type: 'articles', id: '1', attributes: { title: 'a' } },
+            { type: 'articles', id: '2', attributes: { title: 'b' } },
         ],
     });
     assert.deepEqual(

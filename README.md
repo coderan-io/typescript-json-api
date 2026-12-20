@@ -107,15 +107,15 @@ Collections work the same way: `JsonApiDocument<Article[]>` makes `.data()` retu
 
 ### `JsonApiData`
 
-| Member               | Description                              |
-| -------------------- | ---------------------------------------- |
-| `.id` / `.type`      | Resource identifier.                     |
-| `.attribute(key)`    | Typed attribute value.                   |
-| `.relationship(key)` | Resolved related resource(s), see below. |
-| `.links` / `.meta`   | Resource-level links and meta.           |
-| `.toJSON()`          | The raw resource object.                 |
+| Member                 | Description                              |
+| ---------------------- | ---------------------------------------- |
+| `.id()` / `.type()`    | Resource identifier.                     |
+| `.attribute(key)`      | Typed attribute value.                   |
+| `.relationship(key)`   | Resolved related resource(s), see below. |
+| `.links()` / `.meta()` | Resource-level links and meta.           |
+| `.toJSON()`            | The raw resource object.                 |
 
-`.meta` is typed by the optional third parameter of `DefineResource`:
+`.meta()` is typed by the optional third parameter of `DefineResource`:
 
 ```ts
 type Post = DefineResource<'posts', { title: string }, { commentCount: number }>;

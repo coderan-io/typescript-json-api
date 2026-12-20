@@ -55,19 +55,19 @@ export class JsonApiData<T extends AnyResource> {
         this.included = included;
     }
 
-    get id(): ResourceId {
+    public id(): ResourceId {
         return this.resource.id;
     }
 
-    get type(): T['type'] {
+    public type(): T['type'] {
         return this.resource.type;
     }
 
-    get links(): Links | undefined {
+    public links(): Links | undefined {
         return this.resource.links;
     }
 
-    get meta(): T['meta'] {
+    public meta(): T['meta'] {
         return this.resource.meta;
     }
 
@@ -92,7 +92,7 @@ export class JsonApiData<T extends AnyResource> {
         const rel = rels[key as string];
 
         if (!rel || rel.data == null) {
-            // ponytail: no runtime cardinality info, so a missing to-many also yields null
+            // no runtime cardinality info, so a missing to-many also yields null
             return null as never;
         }
 

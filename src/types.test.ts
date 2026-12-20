@@ -31,7 +31,7 @@ declare const post: JsonApiDataOf<
 >;
 
 export type Tests = [
-    Expect<Equal<typeof article.type, 'articles'>>,
+    Expect<Equal<ReturnType<typeof article.type>, 'articles'>>,
     Expect<Equal<ReturnType<typeof article.attribute<'title'>>, string>>,
     Expect<Equal<ReturnType<typeof article.attribute<'views'>>, number>>,
     Expect<Equal<ReturnType<typeof article.relationship<'author'>>, JsonApiData<User>>>,
@@ -39,8 +39,8 @@ export type Tests = [
     Expect<Equal<ReturnType<typeof article.relationship<'reactions'>>, JsonApiData<Reaction>[]>>,
     Expect<Equal<ReturnType<typeof reaction.relationship<'user'>>, JsonApiData<User>>>,
     Expect<Equal<ReturnType<typeof list.data>, JsonApiData<Article>[]>>,
-    Expect<Equal<typeof post.meta, PostMeta | undefined>>,
-    Expect<Equal<typeof article.meta, Record<string, unknown> | undefined>>,
+    Expect<Equal<ReturnType<typeof post.meta>, PostMeta | undefined>>,
+    Expect<Equal<ReturnType<typeof article.meta>, Record<string, unknown> | undefined>>,
     Expect<Equal<CollectIncludes<WithRelations<Article, Relations>>, User | Reaction>>,
 ];
 

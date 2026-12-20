@@ -9,7 +9,7 @@ import {
 
 type User = DefineResource<'users', { username: string }>;
 type Reaction = DefineResource<'reactions', { type: string }>;
-type Article = DefineResource<'articles', { title: string }>;
+type Article = DefineResource<'articles', { title: string }, { views: number }>;
 
 const doc: JsonApiDocument<
     Article,
@@ -23,6 +23,7 @@ const doc: JsonApiDocument<
         type: 'articles',
         id: '1',
         attributes: { title: 'Hello' },
+        meta: { views: 42 },
         relationships: {
             author: { data: { type: 'users', id: '7' } },
             editor: { data: null },
@@ -50,6 +51,9 @@ test('resolves attributes, to-one, to-many and nested relationships', () => {
     const article = resource.data();
 
     assert.equal(article.attribute('title'), 'Hello');
+    assert.deepEqual(article.meta(), { views: 42 });
+    assert.equal(article.meta('views'), 42);
+    assert.equal(article.relationship('author').meta('anything'), undefined);
     assert.equal(article.relationship('author').attribute('username'), 'eran');
     assert.equal(article.relationship('editor'), null);
 
